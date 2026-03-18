@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taste Haven Hotel</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">🍽️ Taste Haven Hotel</div>
+    <nav>
+      <a href="#">HOME</a>
+      <a href="#menu">MENU</a>
+      <a href="#about">ABOUT</a>
+      <a href="#table">RESERVATION</a>
+      <a href="#testimonials">TESTIMONIALS</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact Us</a>
+    </nav>
+    <div class="cart" onclick="toggleCart()">
+      🛒 <span id="cart-count">0</span>
+    </div>
+  </header>
+
+  <div id="cartSidebar" class="cart-sidebar">
+    <div class="cart-header">
+      <h4>YOUR SELECTION</h4>
+      <h2>Your Cart</h2>
+      <button onclick="toggleCart()" style="position:absolute; right:0; top:0; border:none; background:none; font-size:24px; cursor:pointer;">×</button>
+    </div>
+
+    <div id="cart-items-list"></div>
+
+    <div class="cart-footer">
+      <div style="display:flex; justify-content:space-between; margin-bottom:15px;">
+        <span>Subtotal</span>
+        <span style="font-weight:bold">$<span id="cart-total-price">0.00</span></span>
+      </div>
+      <button id="checkout-btn" class="confirm-btn" onclick="openCheckoutModal()">Proceed to Checkout</button>
+      <button onclick="clearCart()" style="width:100%; background:none; border:none; color:#888; margin-top:10px; cursor:pointer;">Clear All</button>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1498579150354-977475b7ea0b?auto=format&fit=crop&w=1350&q=80');">
+      <div class="overlay"></div>
+      <div class="content">
+        <h1>A Journey Through Flavor</h1>
+        <p>Hand-rolled pasta and authentic Italian taste</p>
+        <button class="btn" onclick="goMenu()">Explore Menu</button>
+        <button class="btn1" onclick="goTable()">Book Table</button>
+      </div>
+    </div>
+
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1473093226795-af9932fe5856?auto=format&fit=crop&w=1350&q=80');">
+      <div class="overlay"></div>
+      <div class="content">
+        <h1>Fresh Organic Ingredients</h1>
+        <p>We use farm fresh vegetables and spices</p>
+        <button class="btn" onclick="goMenu()">Explore Menu</button>
+        <button class="btn1" onclick="goTable()">Book Table</button>
+      </div>
+    </div>
+
+    <div class="dots">
+      <div class="dot active"></div>
+      <div class="dot"></div>
+    </div>
+  </section>
+
+  <section id="menu" class="menu">
+    <h1>Our Menu</h1>
+    <p>Every dish crafted with seasonal ingredients and an unwavering commitment to flavor.</p>
+
+    <div class="menu-controls">
+      <input type="text" id="searchBar" placeholder="Search for a dish..." onkeyup="filterMenu()">
+      <br>
+      <button class="filter-btn active" onclick="filterCategory('all', this)">All</button>
+      <button class="filter-btn" onclick="filterCategory('pizza', this)">Pizza</button>
+      <button class="filter-btn" onclick="filterCategory('burger', this)">Burger</button>
+      <button class="filter-btn" onclick="filterCategory('pasta', this)">Pasta</button>
+      <button class="filter-btn" onclick="filterCategory('appetizer', this)">Appetizers</button>
+      <button class="filter-btn" onclick="filterCategory('main', this)">Sea Food</button>
+      <button class="filter-btn" onclick="filterCategory('side', this)">Side</button>
+      <button class="filter-btn" onclick="filterCategory('breakfast', this)">Break Fast</button>
+      <button class="filter-btn" onclick="filterCategory('drink', this)">Beverages</button>
+      <button class="filter-btn" onclick="filterCategory('salad', this)">Salad</button>
+      <button class="filter-btn" onclick="filterCategory('dessert', this)">Dessert</button>
+    </div>
+
+    <div class="menu-items" id="menuGrid"></div>
+  </section>
+
+  <section id="about" class="about-section">
+    <div class="about-container">
+      <div class="about-text">
+        <h4>OUR STORY</h4>
+        <h1>Born from a Singular Obsession</h1>
+        <p>Taste Haven Hotel was founded in 2018 by Chef Marco Bellini, a Neapolitan-born cook who spent fifteen years mastering his craft before bringing those traditions to New York City.</p>
+        <p>Every ingredient is sourced with intent. Our tomatoes are flown weekly from San Marzano. Our pasta is rolled by hand each morning before service.</p>
+
+        <div class="about-stats">
+          <div class="stat-item"><h2>2018</h2><span>FOUNDED</span></div>
+          <div class="stat-item"><h2>14+</h2><span>AWARDS</span></div>
+          <div class="stat-item"><h2>98%</h2><span>SATISFACTION</span></div>
+        </div>
+      </div>
+
+      <div class="about-image-wrapper">
+        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=800&q=80" alt="Plated Pasta Dish">
+        <div class="quote-box">"Excellence in every plate."</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="table" class="book-table">
+    <div class="res-info">
+      <h4>RESERVE YOUR EXPERIENCE</h4>
+      <h1>Book a Table</h1>
+      <p>Reserve your place at Savoria and let us craft an evening you won't soon forget.</p>
+
+      <div class="info-item">
+        <div class="info-icon">🕯️</div>
+        <div class="info-text"><b>Candlelit Ambiance</b><span>Warm, intimate setting</span></div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon">👨‍🍳</div>
+        <div class="info-text"><b>Chef's Tasting Menu</b><span>Available on request</span></div>
+      </div>
+    </div>
+
+    <div class="res-form-container">
+      <form id="reservationForm">
+        <div class="form-grid">
+          <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" id="resName" placeholder="Jane Smith" required>
+          </div>
+
+          <div class="input-group">
+            <label>Email</label>
+            <input type="email" id="resEmail" placeholder="jane@example.com" required>
+          </div>
+
+          <div class="input-group full-width">
+            <label>Date</label>
+            <input type="date" id="resDate" required>
+          </div>
+
+          <div class="input-group full-width">
+            <label>Number of Guests</label>
+            <select id="resGuests">
+              <option value="1 Guest">1 Guest</option>
+              <option value="2 Guests" selected>2 Guests</option>
+              <option value="4 Guests">4 Guests</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="confirm-btn">Confirm Reservation</button>
+      </form>
+
+      <div id="resLoading" class="res-status-view" style="display:none;">
+        <div class="calendar-icon">📅</div>
+        <div class="spinner"></div>
+        <p>Securing your table...</p>
+      </div>
+
+      <div id="resSuccess" class="res-status-view" style="display:none;">
+        <div class="success-header">
+          <span class="check-badge">✓</span>
+          <div class="calendar-icon-large">📅</div>
+        </div>
+        <h2>Reservation Confirmed!</h2>
+        <p id="successMessage"></p>
+        <button class="reset-link" onclick="resetForm()">Make another reservation</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials" class="testimonials-section">
+    <h4>GUEST STORIES</h4>
+    <h1>What Our Guests Say</h1>
+    <p>The finest compliment we receive is seeing our guests return.</p>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"An absolutely extraordinary dining experience. The truffle mushroom pizza was unlike anything I've tasted."</p>
+        <div class="user-info">
+          <div class="avatar">SM</div>
+          <div class="user-meta"><b>Sarah Mitchell</b><span>Food Critic, NY Times</span></div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"Impeccable service and the chocolate lava cake is genuinely out of this world."</p>
+        <div class="user-info">
+          <div class="avatar">JT</div>
+          <div class="user-meta"><b>James Thornton</b><span>Regular Guest</span></div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"Perfect balance of taste, ambiance, and service. Highly recommended."</p>
+        <div class="user-info">
+          <div class="avatar">AM</div>
+          <div class="user-meta"><b>Anna Moretti</b><span>Travel Blogger</span></div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"Loved the handmade pasta and warm hospitality. Will definitely come again."</p>
+        <div class="user-info">
+          <div class="avatar">RK</div>
+          <div class="user-meta"><b>Rahul Kumar</b><span>Guest</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="review-section">
+    <div class="res-form-container" style="width:100%; max-width:500px;">
+      <div style="margin-bottom:20px;">
+        <h2 style="font-family:serif;">Leave a Review</h2>
+      </div>
+
+      <form id="pageReviewForm">
+        <div class="input-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="e.g. Jane Doe" required>
+        </div>
+
+        <div class="input-group" style="margin-top:15px;">
+          <label>Rating</label>
+          <div id="page-star-rating">
+            <span>☆</span>
+            <span>☆</span>
+            <span>☆</span>
+            <span>☆</span>
+            <span>☆</span>
+          </div>
+        </div>
+
+        <div class="input-group" style="margin-top:15px;">
+          <label>Your Review</label>
+          <textarea placeholder="Tell us about your experience..." style="height:90px;"></textarea>
+        </div>
+
+        <button type="submit" class="confirm-btn" style="margin-top:20px;">POST REVIEW</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="gallery" class="gallery-section">
+    <h4>OUR GALLERY</h4>
+    <h1>Moments Worth Savoring</h1>
+
+    <div class="gallery-grid">
+      <div class="gallery-item large">
+        <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=800&q=80" alt="Pasta Dish">
+      </div>
+
+      <div class="gallery-item medium">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzVLpdSw1OPZCgu4iaFKH2rzCnIRon-GQ7BA&s" alt="Wood-fired Pizza">
+      </div>
+
+      <div class="gallery-item tall">
+        <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=800&q=80" alt="The Bar">
+        <div class="gallery-overlay">
+          <h3>The Bar</h3>
+          <span>Curated spirits & cocktails</span>
+        </div>
+      </div>
+
+      <div class="gallery-item wide">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDgEuzjUdgnIKBwcGqsRGP0MTIRMyzmxSo6A&s" alt="Dining Room">
+      </div>
+
+      <div class="gallery-item small">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRu35_CPdSnxGIb6GmvXtImeCRDidPO-5cwOQ&s" alt="Dessert">
+      </div>
+
+      <div class="gallery-item medium-bottom">
+        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80" alt="Fresh Salad">
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="visit-section">
+    <h4>FIND US</h4>
+    <h1>Visit Taste Haven Hotel</h1>
+
+    <div class="visit-container">
+      <div class="visit-info">
+        <div class="info-cards-top">
+          <div class="contact-card">
+            <div class="icon">📍</div>
+            <label>LOCATION</label>
+            <p>123 Via Roma, New York, NY 10001</p>
+          </div>
+
+          <div class="contact-card">
+            <div class="icon">📞</div>
+            <label>PHONE</label>
+            <p>+1 (212) 555-0199</p>
+          </div>
+
+          <div class="contact-card">
+            <div class="icon">✉️</div>
+            <label>EMAIL</label>
+            <p>hello@Taste Haven Hotel.com</p>
+          </div>
+        </div>
+
+        <div class="opening-hours-card">
+          <h3>Opening Hours</h3>
+          <div class="hour-row"><span>Mon — Thu</span><span>5pm — 10pm</span></div>
+          <div class="hour-row"><span>Fri — Sat</span><span>5pm — 11pm</span></div>
+          <div class="hour-row"><span>Sunday</span><span>4pm — 9pm</span></div>
+        </div>
+      </div>
+
+      <div class="map-container">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.42!2d-73.987!3d40.751!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDDCsDQ1JzA0LjIiTiA3M8KwNTknMTMuMiJX!5e0!3m2!1sen!2sus!4v1234567890"
+          width="100%"
+          height="100%"
+          style="border:0; border-radius:15px;"
+          allowfullscreen=""
+          loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <footer class="main-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <div class="logo">🍽️ Taste Haven Hotel</div>
+        <p>Crafting authentic Italian experiences through hand-rolled pasta and locally sourced ingredients since 2018. Excellence in every plate.</p>
+        <div class="social-links">
+          <a href="#">FB</a>
+          <a href="#">IG</a>
+          <a href="#">TW</a>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#menu">Our Menu</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#table">Reservations</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#about">Our Story</a></li>
+          <li><a href="#testimonials">Guest Stories</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Taste Haven Hotel Ristorante. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div id="checkoutOverlay" class="checkout-overlay">
+    <div class="checkout-card">
+      <div id="checkoutMain">
+        <div class="checkout-top">
+          <h1 class="serif" style="font-size:30px; margin:0;">Checkout</h1>
+          <button class="checkout-close" onclick="closeCheckoutModal()">×</button>
+        </div>
+
+        <div class="stepper" id="stepper">
+          <div class="step-item active" data-step="1">
+            <div class="step-circle">1</div>
+            <div class="step-label">Details</div>
+          </div>
+          <div class="step-item" data-step="2">
+            <div class="step-circle">2</div>
+            <div class="step-label">Address</div>
+          </div>
+          <div class="step-item" data-step="3">
+            <div class="step-circle">3</div>
+            <div class="step-label">Payment</div>
+          </div>
+          <div class="step-item" data-step="4">
+            <div class="step-circle">4</div>
+            <div class="step-label">Summary</div>
+          </div>
+        </div>
+
+        <form id="checkoutForm">
+          <div class="form-step active" id="step1">
+            <h2 class="serif" style="font-size:24px; margin-bottom:20px;">Your Details</h2>
+            <div class="space-y-4">
+              <div>
+                <label>Full Name *</label>
+                <input type="text" id="fullName" placeholder="Raj Kumar" required>
+              </div>
+              <div>
+                <label>Phone *</label>
+                <input type="tel" id="phone" placeholder="9876543210" required>
+              </div>
+              <div>
+                <label>Email *</label>
+                <input type="email" id="email" placeholder="raj@example.com" required>
+              </div>
+            </div>
+            <button type="button" class="btn-primary" style="margin-top:20px;" onclick="nextStep(1)">Next</button>
+          </div>
+
+          <div class="form-step" id="step2">
+            <h2 class="serif" style="font-size:24px; margin-bottom:20px;">Delivery Address</h2>
+            <div class="space-y-4">
+              <div>
+                <label>Street Address *</label>
+                <input type="text" id="street" placeholder="123, MG Road" required>
+              </div>
+
+              <div class="checkout-grid-2">
+                <div>
+                  <label>City *</label>
+                  <input type="text" id="city" placeholder="Bengaluru" required>
+                </div>
+                <div>
+                  <label>Pincode *</label>
+                  <input type="text" id="pincode" placeholder="560001" required>
+                </div>
+              </div>
+
+              <div>
+                <label>Landmark</label>
+                <input type="text" id="landmark" placeholder="Near City Mall">
+              </div>
+            </div>
+
+            <div class="checkout-actions" style="margin-top:20px;">
+              <button type="button" class="btn-outline" onclick="prevStep(2)">Back</button>
+              <button type="button" class="btn-primary" onclick="nextStep(2)">Next</button>
+            </div>
+          </div>
+
+          <div class="form-step" id="step3">
+            <h2 class="serif" style="font-size:24px; margin-bottom:20px;">Payment Method</h2>
+
+            <div class="payment-option selected" onclick="selectPayment('card', this)">
+              <div class="radio-circle"></div>
+              <div>
+                <p style="margin:0; font-weight:600;">Credit / Debit Card</p>
+                <p style="margin:4px 0 0; color:#888; font-size:12px;">Visa, Mastercard, Rupay</p>
+              </div>
+            </div>
+
+            <div class="payment-option" onclick="selectPayment('cod', this)">
+              <div class="radio-circle"></div>
+              <div>
+                <p style="margin:0; font-weight:600;">Cash on Delivery</p>
+                <p style="margin:4px 0 0; color:#888; font-size:12px;">Pay when your order arrives</p>
+              </div>
+            </div>
+
+            <div class="checkout-actions" style="margin-top:20px;">
+              <button type="button" class="btn-outline" onclick="prevStep(3)">Back</button>
+              <button type="button" class="btn-primary" onclick="nextStep(3)">Next</button>
+            </div>
+          </div>
+
+          <div class="form-step" id="step4">
+            <h2 class="serif" style="font-size:24px; margin-bottom:20px;">Order Summary</h2>
+
+            <div id="summaryItems"></div>
+
+            <div class="checkout-total">
+              <div class="checkout-row">
+                <span>Subtotal</span>
+                <span id="summarySubtotal">$0.00</span>
+              </div>
+              <div class="checkout-row">
+                <span>Delivery Fee</span>
+                <span id="summaryDelivery">$2.00</span>
+              </div>
+              <div class="checkout-row total">
+                <span>Total</span>
+                <span class="orange" id="summaryTotal">$0.00</span>
+              </div>
+            </div>
+
+            <div class="summary-box">
+              <p style="margin:0 0 8px; color:#999; text-transform:uppercase; font-size:11px;">Delivery To:</p>
+              <p style="margin:0 0 6px; font-weight:bold;" id="sumNamePhone">Guest - N/A</p>
+              <p style="margin:0 0 10px; color:#bbb;" id="sumAddress">Address not added</p>
+              <p style="margin:0; color:#999;">Payment:
+                <span class="orange" style="font-weight:bold;" id="sumPayment">CREDIT CARD</span>
+              </p>
+            </div>
+
+            <div class="checkout-actions" style="margin-top:20px;">
+              <button type="button" class="btn-outline" onclick="prevStep(4)">Back</button>
+              <button type="button" class="btn-primary" onclick="placeOrder()">Place Order</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div id="confirmation" class="hidden confirm-screen">
+        <div class="confirm-circle">✓</div>
+        <h1 class="serif" style="font-size:32px; margin-bottom:10px;">Order Confirmed!</h1>
+        <p style="color:#aaa; margin-bottom:25px;">Grazie! Your Taste Haven Hotel experience will be delivered shortly.</p>
+        <button class="btn-primary" onclick="finishOrder()">Return to Home</button>
+      </div>
+    </div>
+  </div>
+
+  <button class="chatbot-toggle" onclick="toggleChatbot()">💬</button>
+
+  <div id="chatbotBox" class="chatbot-box">
+    <div class="chatbot-header">
+      <div>
+        <h3>Taste Haven HotelAssistant</h3>
+        <p>Ask about menu, booking, delivery, hours</p>
+      </div>
+      <button class="chatbot-close" onclick="toggleChatbot()">×</button>
+    </div>
+
+    <div id="chatbotMessages" class="chatbot-messages"></div>
+
+    <div class="chatbot-suggestions">
+      <button class="chip" onclick="sendSuggestion('Hi')">Hi</button>
+      <button class="chip" onclick="sendSuggestion('Best dishes')">Best dishes</button>
+      <button class="chip" onclick="sendSuggestion('Opening hours')">Opening hours</button>
+      <button class="chip" onclick="sendSuggestion('Book a table')">Book a table</button>
+      <button class="chip" onclick="sendSuggestion('Delivery info')">Delivery info</button>
+      <button class="chip" onclick="askProductName()">Add by name</button>
+    </div>
+
+    <div class="chatbot-input-wrap">
+      <input type="text" id="chatbotInput" class="chatbot-input" placeholder="Try: margherita pizza or 2 garlic bread">
+      <button class="chatbot-send" onclick="handleChat()">Send</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
